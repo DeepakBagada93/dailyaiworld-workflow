@@ -26,12 +26,24 @@ class SeoController extends Controller
     }
 
     /**
-     * Master Sitemap Index for Google Search Console & Crawlers.
-     * Serves /sitemap.xml and /sitemap_index.xml
+     * Unified Single Sitemap for Google Search Console & Crawlers (/sitemap.xml).
+     * Includes all indexable (>= 600 words) published articles, hubs, categories, and static pages.
      */
     public function sitemap(): Response
     {
-        return $this->sitemapIndex();
+        $articles = Article::published()
+            ->latest('published_at')
+            ->get()
+            ->filter(fn (Article $article) => $article->word_count >= 600)
+            ->values();
+
+        $categories = Category::whereHas('articles', fn ($q) => $q->published())
+            ->whereNotIn('slug', ['ai-workflows', 'ai-tools', 'ai-news', 'workflows', 'mcp-tools', 'news'])
+            ->get();
+
+        $content = view('seo.sitemap', compact('articles', 'categories'))->render();
+
+        return $this->xmlResponse($content, 3600);
     }
 
     public function sitemapIndex(): Response

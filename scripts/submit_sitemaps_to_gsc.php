@@ -70,14 +70,9 @@ if (!$token) {
 
 echo "🔑 Authenticated with Google Search Console API successfully.\n\n";
 
-// List of all sitemaps for Daily AI World
+// Unified single sitemap for Daily AI World
 $sitemaps = [
     'https://dailyaiworld.com/sitemap.xml',
-    'https://dailyaiworld.com/sitemap-workflows.xml',
-    'https://dailyaiworld.com/sitemap-mcp.xml',
-    'https://dailyaiworld.com/sitemap-blogs.xml',
-    'https://dailyaiworld.com/sitemap-news.xml',
-    'https://dailyaiworld.com/sitemap-hubs.xml',
 ];
 
 echo "📡 SUBMITTING ALL SITEMAPS TO GOOGLE SEARCH CONSOLE API...\n";
