@@ -11,11 +11,13 @@ description: >
   Driven by live Google Search Console & database analytics: prioritizes high-CTR head-to-head comparison showdowns
   (X vs Y at 20%-31% CTR), high-engagement automation workflows (n8n, LangGraph, SecOps at 50k+ views), and the
   #1 organic search driver "ai workflow directory".
-  Executes a strict 4-CYCLE SEQUENTIAL ONE-BY-ONE loop (Deep Research One → Write One → Audit One → Direct Push to Live DB → Verify Live URL → Push Google Indexing API → Log Memory → Repeat).
-  Features an automated date-driven scaling engine with a mandatory 10-Day Indexing & Quality Recovery Quarantine Protocol:
-  halts mass unindexed URL flooding when indexation is below 50%, restricts XML sitemaps strictly to top 100–150 deep pillar guides,
-  enforces HTTP 410 Gone on all dead migration URLs (eliminating 783 404s), sets noindex/follow on thin directory stubs,
-  and prioritizes 1 daily flagship dispatch paired with high-DA Dev.to syndication (DA 92) and Wikipedia citation verification.
+  Executes a strict 4-CYCLE SEQUENTIAL ONE-BY-ONE loop (Deep Research One → Write One → Audit One → Direct Push to Live DB → Verify Live URL → Submit XML Sitemap to Google Search Console → Log Memory → Repeat).
+  Google Indexing API is PERMANENTLY BANNED — the XML sitemap submitted to Google Search Console is the only Google discovery channel.
+  Features a Clean-Core & High-Signal Indexing Architecture:
+  operates exclusively against the live Hostinger MySQL database (`u775719140_dailyai` — local DB is not maintained),
+  serves a single unified `https://dailyaiworld.com/sitemap.xml` (`<urlset>`) containing only indexable (`>= 600` words) published articles,
+  enforces HTTP 410 Gone on deleted/missing URLs, sets `noindex, follow` on thin stubs,
+  and prioritizes quality-first deep dives paired with internal linking from indexed hubs and high-DA Dev.to syndication (DA 92).
   Titles engineered for maximum CTR featuring clean, natural, authoritative editorial headlines with high-converting
   symbols (:, —, |, //, $, %, →, &) — STRICTLY ZERO SQUARE BRACKETS ([ ]).
   Mandatory 145–158 character meta description, keyword-first SEO title, synchronized deck, and dense AEO/GEO optimization.
@@ -28,60 +30,56 @@ description: >
 # 🌐 Daily AI World — Autonomous Content Engine v20.0
 ### (High-Value Primary Research & Citations Engine | Generative Engine Optimization [GEO] & AEO Visibility | Analytics-Driven 20%–31% CTR Face-Offs & 50k+ View Automations | 4-Cycle Sequential Architecture)
 
+> [!IMPORTANT]
+> **✅ CLEAN-CORE & HIGH-SIGNAL INDEXING ARCHITECTURE (ACTIVE — NOV 28, 2026 ONWARDS)**:  
+> Following the live database cleanup (`1,814 -> 1,044` proven, indexed, GA4-active, and backlinked pages), all future search, writing, and publishing MUST follow these strict indexing rules:
+> 1. **LIVE HOSTINGER DB ONLY**: Operate exclusively against Hostinger Remote MySQL (`srv1334.hstgr.io`, DB `u775719140_dailyai`). **Do NOT maintain or depend on local DB.**
+> 2. **SINGLE UNIFIED SITEMAP (`https://dailyaiworld.com/sitemap.xml`)**: `SeoController::sitemap()` serves one unified `<urlset>` containing only indexable (`word_count >= 600`) published articles, non-duplicate categories, hubs, and static pages. Submit only via `php scripts/submit_sitemaps_to_gsc.php`.
+> 3. **QUALITY-FIRST CADENCE (ZERO THIN/BULK BLOAT)**: Publish **1–2 deep, original, high-intent articles per session** (1,200–1,500+ words, runnable multi-file code, empirical benchmarks). Never publish thin `<600`-word stubs or repetitive templated posts.
+> 4. **SEARCH INTENT & KEYWORD SELECTION**: Before writing, use `search_web` + `php scripts/google_search_console_report.php` to target **low-competition, high-intent developer queries** (real error fixes, production MCP servers, head-to-head benchmarks, workflow blueprints) with verified primary sources (GitHub releases, arXiv, official docs).
+> 5. **INDEXED-PAGE INTERNAL LINKING**: Every new article MUST link to 3–5 live `HTTP 200` pages (including at least 1 core hub: `/workflows`, `/mcp-directory`, `/latest-ai-news`) AND be linked from `/` or existing indexed pillar pages so Googlebot discovers it immediately.
+> 6. **HTTP 410 GONE FOR REMOVED URLS**: Any deleted or missing slug automatically returns **HTTP `410 Gone`** (`errors.410` with `noindex, follow`) so Googlebot drops dead URLs cleanly.
+> 7. **EXTERNAL DISCOVERY LOOP**: Syndicate 1 flagship dispatch per session to **Dev.to (DA 92)** via `php scripts/syndicate_to_devto.php --article-id=<id>` with a verified `canonical_url` pointing back to `dailyaiworld.com`.
+
 > [!CAUTION]
-> **🚨 10-DAY EMERGENCY INDEXING RECOVERY & QUALITY QUARANTINE PROTOCOL (ACTIVE NOW)**:  
-> **Empirical GSC Audit (Nov 9, 2026):** 1,675 / 1,693 submitted URLs are unindexed (1.06% index rate), 1,405 crawled-not-indexed, 1,293 discovered-not-indexed, and 783 404 errors. Impressions collapsed from 3,061 to 7/day.
+> **🚫 GOOGLE INDEXING API IS PERMANENTLY BANNED — XML SITEMAP → GOOGLE SEARCH CONSOLE IS THE ONLY GOOGLE CHANNEL**
 >
-> **MANDATORY QUARANTINE RULES UNTIL INDEXATION RATE > 50%:**
-> 1. **HALT MASS URL FLOODING**: Do NOT publish 10–20 programmatic/templated posts per day. Limit new publications to **1 Flagship High-EEAT Deep Dive per day** (1,500+ words, multi-file code, empirical benchmark matrix, Dev.to syndication).
-> 2. **SITEMAP QUARANTINE**: Restrict submitted XML sitemaps to ONLY the top 100–150 highest-performing, canonical, deep-dive articles. Exclude all thin programmatic cards from `sitemap.xml`.
-> 3. **HTTP 410 FOR 783 DEAD URLS**: Configure Apache/Laravel to return HTTP 410 Gone on all dead legacy URLs to instantly purge them from Googlebot's crawl queue.
-> 4. **SET NOINDEX, FOLLOW ON THIN DIRECTORY STUBS**: Prevent Googlebot from categorizing the domain as a "thin directory farm". Allow search bots to pass link equity without indexing shallow stubs.
-> 5. **DOMAIN AUTHORITY BEFORE VELOCITY**: Every daily dispatch MUST be syndicated to Dev.to (DA 92) with `canonical_url` and leverage `dailyai-wiki-backlinks` to build high-trust external citations.
+> The Google Indexing API only supports pages carrying **`JobPosting`** or **`BroadcastEvent` (livestream)** structured data. Daily AI World publishes neither (it uses `TechArticle`, `FAQPage`, `Organization`, `WebPage`). Google's docs warn that misuse "may result in access being revoked."
+>
+> **Empirical proof from this project (do not repeat the experiment):** 1,826 Indexing API requests returned HTTP 200, yet only ~18 of 1,693 URLs were indexed. Latest URL Inspection still reports `URL is unknown to Google` / `last_crawl: Never` for API-submitted articles. HTTP 200 from this API means *"request received"*, NOT *"page will be indexed"*.
+>
+> **HARD RULES — NEVER VIOLATE:**
+> 1. **NEVER** call `GoogleIndexingService::publishUrl()` — not with `URL_UPDATED`, not with `URL_DELETED`.
+> 2. **NEVER** run `php artisan indexing:compliant`, `php scripts/run_compliant_indexing_cron.php`, `php scripts/fast_google_index.php`, `php scripts/submit_today_dispatches.php`, or `php scripts/resubmit_discovered_urls.php`.
+> 3. **NEVER** send a URL to the Google Indexing API "just in case" or to "warm up" the crawl queue.
+> 4. **THE ONLY Google discovery channel is the XML sitemap submitted to Google Search Console** — run `php scripts/submit_sitemaps_to_gsc.php` after publishing or pruning.
+> 5. **IndexNow (Bing / Copilot / Yandex) is the only permitted direct-push API** via `App\Services\IndexingService::submitToIndexNow([$url])`.
+> 6. **Removing a page** = set `status='archived'` + return **HTTP 410 Gone** + remove the URL from every sitemap + re-submit sitemaps to GSC. Never `URL_DELETED`.
+> 7. **Indexing success is measured in GSC coverage transitions**, never in API HTTP status codes.
 
 > [!IMPORTANT]  
 > **CORE ARCHITECTURE: 4 CYCLES — STRICT ITEM-BY-ITEM CLOSED LOOP**:  
 > Every execution of this skill runs through **4 sequential cycles**.
 >
-> ### 📅 AUTOMATIC DATE-DRIVEN PROGRESSIVE SCALING ENGINE:
-> When the domain's indexation rate is healthy (> 50%), the engine determines today's dispatch quota based on elapsed calendar days from the anchor baseline date (**2026-09-22**):
+> ### 📅 INDEXING-GATED SCALING ENGINE (See `.agent/skills/dailyaiworld/INDEXING_GROWTH_PLAN.md`):
+> Instead of blind date-based bulk publishing, daily volume is gated by **live Google Search Console indexation health**:
 >
-> * **Phase 1 (Days 1–30 | 2026-09-22 to 2026-10-22) — Crawl Budget Protection (6 Dispatches Total)**:
->   - Cycle 1: **1 Workflow** (`/workflow/{slug}`)
->   - Cycle 2: **1 MCP Directory** (`/mcp-directory/{slug}`)
->   - Cycle 3: **2 AI Blogs** (`/blogs/{slug}`)
->   - Cycle 4: **2 Latest AI News** (`/blogs/{slug}`)
->   - *Purpose*: Protect crawl budget while Google digests and indexes the 157 discovered backlog URLs.
->
-> * **Phase 2 (Days 31–60 | 2026-10-23 to 2026-11-21) — Gradual Expansion (10 Dispatches Total)**:
->   - Cycle 1: **2 Workflows**
->   - Cycle 2: **2 MCP Directory**
->   - Cycle 3: **3 AI Blogs**
->   - Cycle 4: **3 Latest AI News**
->   - *Purpose*: Ramp up indexing throughput as Googlebot increases crawl frequency.
->
-> * **Phase 3 (Days 61–90 | 2026-11-22 to 2026-12-21) — Full Scale Mode (16 Dispatches Total)**:
->   - Cycle 1: **2 Workflows**
->   - Cycle 2: **2 MCP Directory**
->   - Cycle 3: **6 AI Blogs**
->   - Cycle 4: **6 Latest AI News**
->   - *Purpose*: High-velocity topical dominance across agentic AI engineering queries.
->
-> * **Phase 4 (Days 91+ | 2026-12-22 Onwards) — Enterprise Authority Scale (20 Dispatches Total)**:
->   - Cycle 1: **3 Workflows**
->   - Cycle 2: **3 MCP Directory**
->   - Cycle 3: **7 AI Blogs**
->   - Cycle 4: **7 Latest AI News**
->   - *Purpose*: Full-scale authority publishing across all categories.
+> * **Stage 1 (ACTIVE NOW — Foundation & Fast Indexation): 1–2 Flagship Articles / session**
+>   - Focus on **1 Workflow or MCP Server + 1 High-CTR Showdown/Deep Dive** (`1,300–1,600` words, runnable code, empirical benchmarks, Dev.to syndication).
+>   - *Goal:* Prove fast 48–72h indexation on new URLs before increasing daily velocity.
+> * **Stage 2 (Gate: >60% New-Post Index Rate): 3–4 Articles / day**
+>   - 1 Workflow + 1 MCP Server + 1–2 Deep Blogs/News.
+> * **Stage 3 (Gate: >75% Domain Index Rate): 6–8+ Articles / day**
+>   - Full-scale authority publishing across all 4 categories with monthly `prune_keep_audit.php` hygiene.
 >
 > **MANDATORY SEQUENTIAL FLOW (PRE-FLIGHT → DEEP RESEARCH 1 → WRITE 1 → AUDIT 1 → PUSH 1)**:  
 > **NEVER batch search or write articles in parallel**. For each session and individual article in sequence:
-> - **Step 0 — Pre-Flight Cadence Audit, Live Status Tracking, Daily Indexing & Prune Radar**: Run `php scripts/daily_indexing_and_prune_audit.php`.
+> - **Step 0 — Pre-Flight Skill Reminder & Live Status Audit**: First run `php .agent/skills/dailyaiworld/scripts/indexing_skill_reminder.php` to verify live Hostinger DB counts, Stage 1 daily cap, and unified `sitemap.xml` health, then run `php scripts/daily_indexing_and_prune_audit.php --report-only` (report-only mode is mandatory — it skips the deprecated Indexing API batch).
 >   1. *Cadence & Continuity Audit*: Runs `php scripts/audit_daily_cadence.php` to audit today's publication quota in Hostinger DB and enforce calendar continuity ($D, D+1, D+2$).
 >   2. *URL Status Change Detection*: Uses Google Search Console URL Inspection API to detect status changes (`⚡ [IN BOT QUEUE]` -> `⏳ [CRAWLED - NOT INDEXED]` -> `✅ [INDEXED]`). Compares with `storage/app/url_indexing_status_cache.json` and logs newly promoted or changed articles.
->   3. *Prune Candidate Radar (Zero-Bloat Protection)*: Scans Hostinger DB for stagnant articles (>21 days old, <600 words or 0 views/impressions, stuck in `Crawled - not indexed`). Displays candidate table. If any deadweight article is selected for deletion, runs `php scripts/daily_indexing_and_prune_audit.php --prune-id=<id>` which sets `status = 'archived'` in Hostinger DB and issues `URL_DELETED` to Google Indexing API to clear crawl budget.
->   4. *Google Compliant Indexing Execution*: Checks remaining Google daily quota (200 URLs/day ceiling) and executes the smart rotating batch (Tier 1 fresh dispatches, Tier 2 core hubs, Tier 3 oldest unindexed articles) with 250ms natural rate-pacing.
->   5. *Executive Daily Report*: Generates structured markdown report at `storage/logs/indexing_audit_YYYY-MM-DD.md`. Only when Step 0 is audited and daily quota is active, proceed to Step 1.
+>   3. *Prune Candidate Radar (Zero-Bloat Protection)*: Scans Hostinger DB for stagnant articles (>21 days old, <600 words or 0 views/impressions, stuck in `Crawled - not indexed`). Displays candidate table. To remove deadweight: set `status = 'archived'` in Hostinger DB, confirm the URL returns **HTTP 410 Gone** with `noindex, follow`, remove it from all XML sitemaps, and re-submit the sitemaps to Google Search Console. **Do NOT run `--prune-id` yet** — that flag still calls the Indexing API with `URL_DELETED`; use the manual 410 flow until the script is patched.
+>   4. *Sitemap → GSC Submission (Sole Google Channel)*: Regenerates the affected sitemap (`sitemap-workflows.xml`, `sitemap-mcp.xml`, `sitemap-blogs.xml`, `sitemap-news.xml`, `sitemap-hubs.xml`) and submits all sitemaps to Google Search Console with `php scripts/submit_sitemaps_to_gsc.php`. Optionally pushes the same URLs to IndexNow (Bing / Copilot / Yandex) via `App\Services\IndexingService::submitToIndexNow()`. **The Google Indexing API is NEVER called.**
+>   5. *Executive Daily Report*: Generates structured markdown report at `storage/logs/indexing_audit_YYYY-MM-DD.md`. Only after Step 0 is audited and the sitemaps are submitted, proceed to Step 1.
 > - **Step 1 — Deep Multi-Source Primary Research (3 Targeted Searches)**: NEVER perform a single shallow search. Run real-time `search_web` across 3 distinct angles to extract verifiable primary evidence:
 >   1. *Primary Source Discovery*: Locate official GitHub repository, release notes, arXiv pre-print paper, system card, or official documentation (e.g. `github.com/...`, `arxiv.org/...`, `docs.anthropic.com/...`).
 >   2. *Empirical Benchmark & Hardware Specs*: Find hard, verifiable numbers: TTFT latency in ms, token cost per 1M, memory footprints (MB/GB), GPU testbeds (NVIDIA H100 SXM5 / A100), and verified evaluation scores (SWE-bench, HumanEval).
@@ -90,8 +88,8 @@ description: >
 > - **Step 3 — Fetch Verified Internal Links**: Run `php scripts/get_verified_internal_links.php` to obtain 3–5 guaranteed live HTTP 200 URLs directly from Hostinger Live DB. Intentionally include links to previously discovered articles and the 3 core hubs (`/workflows`, `/mcp-directory`, `/latest-ai-news`) to pull Googlebot deeper into the site and prevent orphan pages.
 > - **Step 4 — Write 1 Dispatch Payload (GEO / AEO High-Citation Architecture)**: (Strictly 1,200 – 1,500 words — zero thin content, clean high-CTR title with **ZERO SQUARE BRACKETS**, mandatory `seo_title`, strictly 145–158 char `meta_description` synchronized with `deck`, first-person engineering voice of Deepak Bagada, production war stories, runnable multi-file code with pinned dependencies, AEO direct answer block in first 80–120 words, conversational prompt-matched H2/H3 headings, quotable expert soundbites with metrics, 3–5 verified internal links including >=1 directory hub link, mandatory mid-article blueprint callout card (`> 💡 **Related Engineering Blueprint:**`), mandatory comparative Markdown benchmark matrix, mandatory **`### 📚 Authoritative Primary Sources & Research Citations`** block with 2–4 verified external primary links, mandatory end-of-article `### 🚀 Recommended Next Architecture` bridge, **NO FAQ headings in content body**, interactive FAQs array matching natural-language conversational queries, author signature).
 > - **Step 5 — Pre-Publish Audit**: Run `php scripts/audit_dispatch_payload.php <dispatch.json>` to enforce zero square brackets in title, word count (1,200–1,500), meta description length (140–160 chars), deck synchronization, verified internal links, 2–4 external primary source citations, presence of Authoritative Sources block, empirical benchmark metric density, anti-bounce recirculation architecture (mid-article callout box, recommended next architecture bridge, hub link), banned AI buzzwords, zero duplicate FAQs, live DB uniqueness, and block numeric slug suffixes.
-> - **Step 6 — Direct Push to Hostinger Live DB (Primary Target)**: Run `php scripts/publish_single_article.php <dispatch.json>` which inserts directly into **Hostinger Remote MySQL (`srv1334.hstgr.io`) as the exclusive live production database** with Deepak Bagada (`author_id = 1`) as sole author and realistic publication pacing. Local DB is secondary/optional. **Zero git commits/pushes for content publishing**.
-> - **Step 7 — Live URL Quality Audit & Instant Dual Indexing**: Run `php scripts/audit_live_url.php <url>` to verify HTTP 200 OK, author byline (Deepak Bagada), body content, meta tags, and interactive FAQs. The system pre-inspects Google Search Console: if the URL is already indexed (`PASS` / `Submitted and indexed`), Google Indexing API submission is safely skipped to conserve the 200/day daily quota. If not yet indexed, it immediately pushes the URL to **both** Google Indexing API via `App\Services\GoogleIndexingService::publishUrl($url, 'URL_UPDATED', true)` and Bing/IndexNow via `App\Services\IndexingService::submitToIndexNow([$url])` so Googlebot and Bingbot index the new content within hours. In parallel, the automated cron job (`php scripts/run_compliant_indexing_cron.php` / `php artisan indexing:compliant`) runs daily at 08:30 IST to execute a 100% Google guideline-compliant smart rotating batch (Tier 1 fresh dispatches, Tier 2 core hubs, Tier 3 oldest unindexed articles) capped strictly at 200 URLs with 250ms natural rate-pacing.
+> - **Step 6 — Direct Push to Hostinger Live DB (Exclusive Target)**: Run `php scripts/publish_single_article.php <dispatch.json>` which inserts directly into **Hostinger Remote MySQL (`srv1334.hstgr.io`, DB `u775719140_dailyai`) as the sole database** with Deepak Bagada (`author_id = 1`) as author. **Do NOT maintain local DB.** **Zero git commits/pushes for content publishing**.
+> - **Step 7 — Live URL Quality Audit & Unified Sitemap-First Indexing**: Run `php scripts/audit_live_url.php <url>` to verify HTTP 200 OK, `index, follow` meta robots, `<link rel="canonical">`, author byline (Deepak Bagada), body content, meta tags, and interactive FAQs. Then, in strict order: (a) confirm the URL is present in the unified `https://dailyaiworld.com/sitemap.xml` (`word_count >= 600`); (b) submit `https://dailyaiworld.com/sitemap.xml` to Google Search Console via `php scripts/submit_sitemaps_to_gsc.php`; (c) optionally push the same URLs to IndexNow (Bing / Copilot / Yandex) via `App\Services\IndexingService::submitToIndexNow([$url])`. **NEVER call the Google Indexing API** (`GoogleIndexingService::publishUrl()`, `php artisan indexing:compliant`, `php scripts/run_compliant_indexing_cron.php`, `php scripts/fast_google_index.php`) — it only supports `JobPosting`/`BroadcastEvent` pages, returns misleading HTTP 200, and risks revoked API access.
 > - **Step 7B — Flagship Multi-Platform Syndication & High-DA Backlink Push (Dev.to DA 92)**: For each daily publishing session, designate **1 Flagship Dispatch** (the primary Cycle 1 Workflow or Cycle 3 Comparison Showdown) and automatically syndicate to Dev.to using `php scripts/syndicate_to_devto.php --article-id=<id>`. This immediately attaches a verified `<link rel="canonical" href="https://dailyaiworld.com/...">` and embeds a high-converting contextual author bridge linking to `dailyaiworld.com` and `/workflows`. This steadily builds 30–60 DA 92 backlinks per month, accelerates Googlebot crawling, and expands organic developer readership.
 > - **Step 8 — Log to `memory.md`**: Record slug, title, category, author, and date in `memory.md` and `.agent/skills/dailyaiworld/memory.md`.
 > - **Step 9 — Advance to Next Article**: Only when the current article is verified 100% live on Hostinger and healthy, proceed to search, research, and write the next article in the cycle.
@@ -153,6 +151,38 @@ When the site is in Indexing Quarantine (< 50% index rate), execute this sequent
 | **Day 8** | **Crawl Budget & Server Latency Audit** | Audit TTFB (< 250ms), remove server redirects, verify HTTP/2 caching on Hostinger, test mobile Core Web Vitals. | 100% crawl efficiency for Googlebot. |
 | **Day 9** | **Secondary Dev.to & GitHub Push** | Syndicate 2 comparison showdowns to Dev.to and submit MCP directory entries to top GitHub `awesome-mcp-servers` lists. | Diversified referral traffic & index signals. |
 | **Day 10** | **GSC Validation & Trajectory Audit** | Re-run GSC coverage extraction. Verify 404s resolving to 410, crawl budget reallocation, and first batch of unindexed backlog entering the index. | Measurable reversal in GSC "Crawled - not indexed" curve. |
+
+---
+
+## 🗺️ SITEMAP → GOOGLE SEARCH CONSOLE INDEXING WORKFLOW (MANDATORY — REPLACES INDEXING API)
+
+> [!IMPORTANT]
+> **The XML sitemap submitted to Google Search Console is the ONLY Google discovery channel for this site.** The Google Indexing API is permanently banned (see the policy block above). Do not invent, restore, or "temporarily test" any Indexing API flow.
+
+### The 5-Step Publish → Index Loop
+
+1. **Publish to Live DB** — `php scripts/publish_single_article.php <dispatch.json>`.
+2. **Verify the live page** — `php scripts/audit_live_url.php <url>` must return HTTP 200, the correct canonical, `index, follow`, and the Deepak Bagada byline.
+3. **Confirm sitemap inclusion** — the URL must appear exactly once in the correct sitemap:
+   - `/workflow/{slug}` → `sitemap-workflows.xml`
+   - `/mcp-directory/{slug}` → `sitemap-mcp.xml`
+   - `/blogs/{slug}` → `sitemap-blogs.xml` (or `sitemap-news.xml` for Category 11 within 48 hours)
+   - Hubs → `sitemap-hubs.xml`
+4. **Submit sitemaps to GSC** — run:
+   ```bash
+   php scripts/submit_sitemaps_to_gsc.php
+   ```
+   This re-submits all 6 sitemaps through the Webmasters API v3 and returns HTTP 204 on success. A 204 means *"sitemap accepted"* — track actual indexing in the GSC Coverage report, never in the API response.
+5. **Optional Bing/Copilot/Yandex push** — IndexNow is the only permitted direct-push API:
+   ```php
+   App\Services\IndexingService::submitToIndexNow([$url]);
+   ```
+
+### Rules
+* **Do NOT** re-submit an unchanged sitemap more than once per day.
+* **Do NOT** add thin/noindex/410 URLs to any sitemap.
+* **Do NOT** use `URL_UPDATED` or `URL_DELETED` — the endpoints are for `JobPosting`/`BroadcastEvent` only.
+* **Measure success** in GSC Coverage transitions (`Discovered → Crawled → Indexed`), not in HTTP status codes.
 
 ---
 
@@ -402,32 +432,33 @@ Google evaluates domains holistically. Having hundreds of stale URLs stuck in **
 Daily AI World enforces an autonomous **"Index or Prune"** operational lifecycle:
 
 ### 1. Daily Engine Execution (`Step 0`)
-At the start of every publishing session, run:
+At the start of every publishing session, run (report-only is mandatory — it skips the deprecated Indexing API batch):
 ```bash
-php scripts/daily_indexing_and_prune_audit.php
+php scripts/daily_indexing_and_prune_audit.php --report-only
 ```
 This automated command runs three sequential sub-engines:
 1. **Status Transition Tracker**: Inspects URLs via Google Search Console Inspection API, compares with `storage/app/url_indexing_status_cache.json`, and outputs whether URLs were **PROMOTED TO INDEXED**, **CRAWLED**, or are **STAGNANT**.
 2. **Prune Candidate Radar**: Evaluates published articles older than 21 days with low view counts (<5) or thin content (<600 words) that remain stuck in `Crawled - currently not indexed`.
-3. **Compliant Rotating Indexing Batch**: Capped strictly at 200 URLs/day with 250ms rate-pacing, pushing Tier 1 fresh dispatches, Tier 2 core hubs, and Tier 3 unindexed backlog.
+3. **Sitemap → GSC Submission**: Verifies the affected XML sitemaps are canonical and 200-OK, then submits all sitemaps to Google Search Console via `php scripts/submit_sitemaps_to_gsc.php`. **This replaces the deprecated 200-URL/day Indexing API rotation. The Google Indexing API is NEVER called.**
 4. **Markdown Audit Briefing**: Writes an executive log to `storage/logs/indexing_audit_YYYY-MM-DD.md`.
 
 ### 2. The 14-Day "Index or Prune" Decision Framework
 When an article is audited:
 * **Outcome A — Indexed (`Submitted and indexed`)**: Keep and amplify. Link contextually to it from new related dispatches to reinforce PageRank.
-* **Outcome B — Progressing (`In Bot Queue` / Fresh Crawl)**: Allow normal rotation in Tier 3 smart batches.
+* **Outcome B — Progressing (`In Bot Queue` / Fresh Crawl)**: Leave it in the sitemap and let Google's normal crawl cycle proceed. Do not resubmit it manually.
 * **Outcome C — Deadweight / Stubbornly Rejected**:
   If an article has been submitted across 14–21 days and remains stubbornly in `Crawled - currently not indexed` with zero impressions:
   * **Option 1: 301 Consolidation**: If the topic overlaps with a stronger guide or core hub, 301-redirect it.
-  * **Option 2: Hard Prune & 410 De-index**: Run:
-    ```bash
-    php scripts/daily_indexing_and_prune_audit.php --prune-id=<id>
-    ```
-    This automatically:
-    - Changes `status = 'archived'` in Hostinger Remote DB (`articles` table).
-    - Immediately calls Google Indexing API with `publishUrl($url, 'URL_DELETED')`.
-    - Tells Googlebot to immediately purge the URL and reallocate crawl budget to new dispatches.
-    - Logs the de-indexed URL in `storage/logs/pruned_articles.log`.
+  * **Option 2: Hard Prune & 410 De-index** (manual flow — do NOT use `--prune-id` until the script's `URL_DELETED` call is removed):
+    1. Set `status = 'archived'` in the Hostinger `articles` table.
+    2. Confirm the URL returns **HTTP 410 Gone** with `noindex, follow`.
+    3. Remove the URL from every XML sitemap.
+    4. Re-submit all sitemaps to Google Search Console:
+       ```bash
+       php scripts/submit_sitemaps_to_gsc.php
+       ```
+    5. Log the de-indexed URL in `storage/logs/pruned_articles.log`.
+    - **NEVER call the Google Indexing API with `URL_DELETED`.**
 
 ---
 
@@ -723,6 +754,23 @@ All automated audit and publishing scripts reside in `/Users/deepakbagada/person
    ```
    *Validates: HTTP 200 OK, author byline (Deepak Bagada), body length, >=3 internal links, single FAQ accordion rendering, zero duplicate FAQ blocks.*
 
+6. **Submit XML Sitemaps to Google Search Console (Sole Google Discovery Channel)**:
+   ```bash
+   php /Users/deepakbagada/personal/Daily\ AI\ world/scripts/submit_sitemaps_to_gsc.php
+   ```
+   *Re-submits all 6 sitemaps (`sitemap.xml`, `sitemap-workflows.xml`, `sitemap-mcp.xml`, `sitemap-blogs.xml`, `sitemap-news.xml`, `sitemap-hubs.xml`) through the Webmasters API v3. Run after every publish/prune. HTTP 204 = sitemap accepted; verify real indexing in the GSC Coverage report.*
+
+7. **🚫 BANNED SCRIPTS — NEVER RUN FOR GOOGLE INDEXING**:
+   ```bash
+   # DO NOT RUN — Indexing API is only for JobPosting/BroadcastEvent pages
+   php scripts/run_compliant_indexing_cron.php
+   php scripts/fast_google_index.php
+   php scripts/submit_today_dispatches.php
+   php scripts/resubmit_discovered_urls.php
+   php artisan indexing:compliant
+   ```
+   *These return misleading HTTP 200s, do not cause indexing, and risk revoked API access. Keep them only as historical reference; do not wire them into any cron or publishing flow.*
+
 ---
 
 ## 🔄 THE 4-CYCLE SEQUENTIAL ONE-BY-ONE EXECUTION PROTOCOL
@@ -734,7 +782,7 @@ When the user invokes this skill:
    - **Phase 2 (Days 31–60 | Oct 23 – Nov 21, 2026)**: Target **10 Dispatches** (2 Workflows, 2 MCP, 3 Blogs, 3 News).
    - **Phase 3 (Days 61–90 | Nov 22 – Dec 21, 2026)**: Target **16 Dispatches** (2 Workflows, 2 MCP, 6 Blogs, 6 News).
    - **Phase 4 (Days 91+ | Dec 22, 2026 Onwards)**: Target **20 Dispatches** (3 Workflows, 3 MCP, 7 Blogs, 7 News).
-2. Execute the 4 cycles in strict sequential order for today's quota. Each article must be researched, written, audited, pushed to DB, and verified live **individually before moving to the next item**:
+2. Execute the 4 cycles in strict sequential order for today's quota. Each article must be researched, written, audited, pushed to DB, and verified live **individually before moving to the next item**. After the live URL audit (step 7) of each cycle, confirm sitemap inclusion and run `php scripts/submit_sitemaps_to_gsc.php` — **never call the Google Indexing API**:
 
 ```
 ========================================================================================

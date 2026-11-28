@@ -7,12 +7,12 @@ Before generating new dispatches, check this memory log to ensure **zero repeate
 
 ## 📌 Memory Check Rules
 0. **Session Pre-Flight, Status Tracking & Prune Radar (MANDATORY)**: Whenever resuming a session or starting daily publishing, ALWAYS execute Step 0 before searching or writing content:
-   - Run `php scripts/daily_indexing_and_prune_audit.php` to:
+   - Run `php scripts/daily_indexing_and_prune_audit.php --report-only` (report-only is mandatory — it skips the deprecated Indexing API batch) to:
      1. Track URL status changes via GSC Inspection API (`⚡ [IN BOT QUEUE]` -> `⏳ [CRAWLED - NOT INDEXED]` -> `✅ [INDEXED]`).
-     2. Review the Prune Radar table for stagnant/thin articles (>21 days, <600 words, 0 impressions) and prune deadweight with `--prune-id=<id>` (which sets DB status='archived' and sends `URL_DELETED` to Googlebot).
-     3. Dispatch the compliant rotating indexing batch (max 200 URLs/day with 250ms rate-pacing).
+     2. Review the Prune Radar table for stagnant/thin articles (>21 days, <600 words, 0 impressions). Prune manually: set DB status='archived', confirm HTTP 410 Gone, remove the URL from all sitemaps, and re-submit sitemaps to GSC. Do NOT use `--prune-id` until its `URL_DELETED` call is removed.
+     3. Submit the XML sitemaps to Google Search Console via `php scripts/submit_sitemaps_to_gsc.php`. **NEVER use the Google Indexing API** — it only supports `JobPosting`/`BroadcastEvent` pages and does not index blog articles.
      4. Review the daily executive briefing at `storage/logs/indexing_audit_YYYY-MM-DD.md`.
-   - Only after Step 0 is audited and today's batch is triggered/maxed, proceed to search, write, or schedule new dispatches.
+   - Only after Step 0 is audited and the sitemaps are submitted, proceed to search, write, or schedule new dispatches.
 1. **Never repeat existing topics or slugs** listed in this memory file.
 2. Every new dispatch must explore a novel architectural pattern, tool integration, or AI insight.
 3. Update this file immediately after publishing new dispatches.
@@ -66,21 +66,17 @@ Following the comprehensive Google Search Console (GSC) forensic audit on **Sept
 - **Length**: Strictly **145 to 155 characters**.
 - **Sync**: `meta_description` must exactly match `deck` and `excerpt`. Never allow an empty description.
 
-### 9. Indexing Verification-First Policy & GSC Live Radar Audit (September 28, 2026)
-- **Crawl & Indexing Gating Rule**: Verify and confirm that existing published URLs (especially those in `Crawled - currently not indexed` and `Discovered` states) properly transition through Googlebot's inspection and indexation pipeline before triggering new mass indexing batches or overwhelming the daily Google quota.
-- **Current Live Inspection Baseline (Sep 24 – Sep 28, 2026 GSC Inspection API Audit)**:
-  * Googlebot Mobile is actively and consistently crawling new URLs within 3–6 hours of publication:
-    - `aws-bedrock-adds-graphrag-native-neptune-knowledge-bases` (Published Sep 27) ➔ `Crawled - currently not indexed` (Crawled: 2026-09-27 15:37 UTC via Googlebot Mobile).
-    - `prompt-caching-economics-anthropic-vs-openai-vs-deepseek` (Published Sep 26) ➔ `Crawled - currently not indexed` (Crawled: 2026-09-26 11:48 UTC via Googlebot Mobile).
-    - `qwen25-coder-32b-vs-claude-35-sonnet-swe-bench-showdown` (Published Sep 25) ➔ `Crawled - currently not indexed` (Crawled: 2026-09-25 16:58 UTC via Googlebot Mobile).
-    - `qualcomm-snapdragon-8-elite-gen-6-on-device-moe-agents` (Published Sep 24) ➔ `Crawled - currently not indexed` (Crawled: 2026-09-24 17:30 UTC via Googlebot Mobile).
-    - `alibaba-unveils-zhenwu-v900-ai-chip-500k-cluster-scaling` (Published Sep 24) ➔ `Crawled - currently not indexed` (Crawled: 2026-09-24 16:11 UTC via Googlebot Mobile).
-- **Google Indexing Quota Discipline**:
-  * Daily limit is 200 requests/day. Today's quota (Sep 28) was 100% utilized (199 backlog URLs submitted).
-  * Do not re-blast the same URLs multiple times in a single day. Allow Google's 48-to-72 hour indexing cycle to process the crawled batch naturally before re-submitting remaining or newly added URLs.
-- **Verification Routine Before New Batch**:
-  * Always run `php scripts/daily_indexing_reminder.php` to inspect URL transition status via GSC Inspection API.
-  * Once the current crawled queue begins reflecting `Submitted and indexed` in GSC, resume the scheduled backlog submission rotation.
+### 9. Sitemap-First Indexing Policy & GSC Coverage Audit (Supersedes Indexing API — Nov 27, 2026)
+- **Google Indexing API is permanently banned**: it only accepts pages with `JobPosting` or `BroadcastEvent` structured data. Daily AI World publishes neither. Empirically, 1,826 API requests returned HTTP 200 while only ~18 of 1,693 URLs were indexed — HTTP 200 means "request received", not "indexed".
+- **The XML sitemap submitted to Google Search Console is the ONLY Google discovery channel**:
+  * After publishing or pruning, run `php scripts/submit_sitemaps_to_gsc.php` (re-submits all 6 sitemaps, HTTP 204 = accepted).
+  * Keep every sitemap free of thin, noindex, and 410 URLs.
+  * Confirm each new canonical URL appears exactly once in the correct sitemap (`sitemap-workflows.xml`, `sitemap-mcp.xml`, `sitemap-blogs.xml`, `sitemap-news.xml`, `sitemap-hubs.xml`).
+- **IndexNow is the only permitted direct-push API** (`App\Services\IndexingService::submitToIndexNow([$url])`) for Bing / Copilot / Yandex.
+- **Never run**: `php artisan indexing:compliant`, `php scripts/run_compliant_indexing_cron.php`, `php scripts/fast_google_index.php`, `php scripts/submit_today_dispatches.php`, `php scripts/resubmit_discovered_urls.php`. Do not send `URL_UPDATED` or `URL_DELETED`.
+- **Pruning** = set `status='archived'` → HTTP 410 Gone with `noindex, follow` → remove from all sitemaps → re-submit sitemaps to GSC.
+- **Measure success in GSC Coverage transitions** (`Discovered → Crawled → Indexed`), never in API HTTP status codes.
+- **Verification Routine**: Run `php scripts/daily_indexing_and_prune_audit.php --report-only` and `php scripts/google_search_console_report.php` to read coverage and impressions. Do not trigger any indexing-API submission batch.
 
 ---
 
@@ -2103,3 +2099,13 @@ Following the comprehensive Google Search Console (GSC) forensic audit on **Sept
   - Post ID: `4976195`
   - Canonical Tag: Verified present in `<head>`
   - Author Attribution: Deepak Bagada (@deepak_bagada_98e87bd2723)
+
+- **Scheduled Dispatch (2026-11-28 | Cycle 3 Flagship Showdown — Quarantine 1/day)**:
+  - **ID (Hostinger / Local)**: `2730` / `2518`
+  - **Title**: `PydanticAI vs LangGraph: Checkpoint Overhead & 429 Recovery`
+  - **Slug**: `pydantic-ai-vs-langgraph-checkpoint-rate-limit-showdown`
+  - **Category**: `Coding` (`category_id: 3`)
+  - **Author**: `Deepak Bagada` (`author_id: 1`)
+  - **Scheduled `published_at`**: `2026-11-28 04:30:00` UTC (`10:00:00` IST)
+  - **URL**: `https://dailyaiworld.com/blogs/pydantic-ai-vs-langgraph-checkpoint-rate-limit-showdown`
+  - **Audit**: `audit_dispatch_payload.php` PASSED (1,557 words, 8 internal links, 4 FAQs, 0 errors, 0 warnings)

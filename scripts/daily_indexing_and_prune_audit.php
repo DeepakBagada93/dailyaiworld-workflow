@@ -202,8 +202,9 @@ if ($gscToken && $articlesToInspect->isNotEmpty()) {
             ];
 
             // Evaluate Category
-            $isIndexed = ($verdict === 'PASS' || str_contains(strtolower($coverage), 'indexed'));
-            $isCrawled = str_contains(strtolower($coverage), 'crawled');
+            $coverageLower = strtolower($coverage);
+            $isIndexed = ($verdict === 'PASS' || (str_contains($coverageLower, 'indexed') && !str_contains($coverageLower, 'not indexed')));
+            $isCrawled = !$isIndexed && str_contains($coverageLower, 'crawled');
 
             if ($isIndexed) {
                 $currentlyIndexed[] = ['url' => $url, 'title' => $art->title, 'crawl' => $lastCrawl];

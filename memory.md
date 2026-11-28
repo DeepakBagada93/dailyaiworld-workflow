@@ -2103,3 +2103,27 @@ Following the comprehensive Google Search Console (GSC) forensic audit on **Sept
   - Post ID: `4976195`
   - Canonical Tag: Verified present in `<head>`
   - Author Attribution: Deepak Bagada (@deepak_bagada_98e87bd2723)
+
+- **Syndications (2026-11-18)**:
+  - Article: `ChromaDB vs Qdrant: Local In-Memory Retrieval, HNSW Filtering Latency, and Memory Footprint Showdown` (ID: 2724)
+    - Canonical URL: `https://dailyaiworld.com/blogs/chromadb-vs-qdrant-local-in-memory-retrieval-hnsw-filtering-showdown`
+    - Live Dev.to URL: `https://dev.to/deepak_bagada_98e87bd2723/chromadb-vs-qdrant-local-in-memory-retrieval-hnsw-filtering-latency-and-memory-footprint-showdown-2p40`
+    - Post ID: `5060938`
+  - Article: `Build a PostgreSQL EXPLAIN Query Optimizer MCP Server: Sub-10ms Execution Plan Analysis for Swarms` (ID: 2723)
+    - Canonical URL: `https://dailyaiworld.com/mcp-directory/build-postgresql-explain-query-optimizer-mcp-server-execution-analysis`
+    - Live Dev.to URL: `https://dev.to/deepak_bagada_98e87bd2723/build-a-postgresql-explain-query-optimizer-mcp-server-sub-10ms-execution-plan-analysis-for-swarms-5amf`
+    - Post ID: `5060939`
+  - Article: `Anthropic Introduces Computer Use API in Claude 3.5 Sonnet: Autonomous OS Navigation and GUI Automation` (ID: 2728)
+    - Canonical URL: `https://dailyaiworld.com/blogs/anthropic-introduces-computer-use-api-claude-35-sonnet-gui-automation`
+    - Live Dev.to URL: `https://dev.to/deepak_bagada_98e87bd2723/anthropic-introduces-computer-use-api-in-claude-35-sonnet-autonomous-os-navigation-and-gui-4597`
+    - Post ID: `5060943`
+
+- **Scheduled Dispatch (2026-11-28 | Cycle 3 Flagship Showdown — Quarantine 1/day)**:
+  - **ID (Hostinger / Local)**: `2730` / `2518`
+  - **Title**: `PydanticAI vs LangGraph: Checkpoint Overhead & 429 Recovery`
+  - **Slug**: `pydantic-ai-vs-langgraph-checkpoint-rate-limit-showdown`
+  - **Category**: `Coding` (`category_id: 3`)
+  - **Author**: `Deepak Bagada` (`author_id: 1`)
+  - **Scheduled `published_at`**: `2026-11-28 04:30:00` UTC (`10:00:00` IST)
+  - **URL**: `https://dailyaiworld.com/blogs/pydantic-ai-vs-langgraph-checkpoint-rate-limit-showdown`
+  - **Audit**: `audit_dispatch_payload.php` PASSED (1,557 words, 8 internal links, 4 FAQs, 0 errors, 0 warnings)

@@ -105,10 +105,13 @@ if (!isset($options['quick'])) {
                     $coverage = $idx['coverageState'] ?? 'UNKNOWN';
                     $lastCrawl = !empty($idx['lastCrawlTime']) ? substr($idx['lastCrawlTime'], 0, 10) : 'Never';
 
-                    if ($verdict === 'PASS' || str_contains(strtolower($coverage), 'indexed')) {
+                    $coverageLower = strtolower($coverage);
+                    if ($verdict === 'PASS' || (str_contains($coverageLower, 'indexed') && !str_contains($coverageLower, 'not indexed'))) {
                         $badge = "✅ [INDEXED]";
-                    } elseif (str_contains(strtolower($coverage), 'crawled')) {
-                        $badge = "⏳ [CRAWLED - PENDING INDEX]";
+                    } elseif (str_contains($coverageLower, 'crawled')) {
+                        $badge = "⏳ [CRAWLED - NOT INDEXED]";
+                    } elseif (str_contains($coverageLower, 'discovered')) {
+                        $badge = "🔎 [DISCOVERED - NOT INDEXED]";
                     } else {
                         $badge = "⚡ [IN BOT QUEUE]";
                     }
